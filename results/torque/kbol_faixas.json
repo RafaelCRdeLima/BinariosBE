@@ -1,0 +1,95 @@
+{
+ "regra": "68% central da mistura das medidas 'ok' do regime; erro de cada uma = estatístico (+) 0.12",
+ "sis_k": 0.12,
+ "faixas": {
+  "4U 0115+63": {
+   "pico": {
+    "faixa": [
+     2.45,
+     3.12
+    ],
+    "n": 1,
+    "medidas": [
+     "Roy+2024 60043.0"
+    ]
+   }
+  },
+  "V 0332+53": {
+   "pico": {
+    "faixa": [
+     1.6,
+     2.25
+    ],
+    "n": 21,
+    "medidas": [
+     "Cusumano+2016 57208.42",
+     "Cusumano+2016 57212.82",
+     "Cusumano+2016 57215.29",
+     "Cusumano+2016 57217.99",
+     "Doroshenko+2017 57220.0",
+     "Cusumano+2016 57220.41",
+     "Doroshenko+2017 57223.0",
+     "Cusumano+2016 57223.47",
+     "Cusumano+2016 57226.92",
+     "Cusumano+2016 57230.21",
+     "Doroshenko+2017 57233.0",
+     "Cusumano+2016 57234.37",
+     "Cusumano+2016 57238.29",
+     "Cusumano+2016 57240.95",
+     "Cusumano+2016 57243.78",
+     "Cusumano+2016 57246.6",
+     "Cusumano+2016 57249.29",
+     "Cusumano+2016 57251.93",
+     "Cusumano+2016 57256.36",
+     "Cusumano+2016 57269.37",
+     "Doroshenko+2017 57276.0"
+    ]
+   }
+  },
+  "1A 0535+262": {
+   "pico": {
+    "faixa": [
+     2.44,
+     3.09
+    ],
+    "n": 1,
+    "medidas": [
+     "Kong+2021 59171.0"
+    ]
+   },
+   "baixa": {
+    "faixa": [
+     1.82,
+     2.57
+    ],
+    "n": 2,
+    "medidas": [
+     "Tsygankov+2019 57064.425",
+     "Tsygankov+2019 57067.4"
+    ]
+   }
+  },
+  "Swift J0243.6+6124": {
+   "pico": {
+    "faixa": [
+     1.24,
+     1.58
+    ],
+    "n": 1,
+    "medidas": [
+     "Kong+2022 58062.5"
+    ]
+   },
+   "baixa": {
+    "faixa": [
+     2.05,
+     2.67
+    ],
+    "n": 1,
+    "medidas": [
+     "Jaisawal+2018 58031.0"
+    ]
+   }
+  }
+ }
+}

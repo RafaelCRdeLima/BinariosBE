@@ -1,0 +1,28 @@
+PRIOR 1A 0535+262         GL79 lam~0.910-1.545: lam 0.586 log mu 31.360 B 2.654e+13 delta_dados 0.00 termo_prior 7.08 delta_total 7.09 (~2.7 sigma)
+PRIOR 1A 0535+262         lin  lam~0.910-1.545: lam 0.617 log mu 31.884 B 8.863e+13 delta_dados 0.02 termo_prior 6.08 delta_total 6.10 (~2.5 sigma)
+PRIOR Swift J0243.6+6124  GL79 lam~0.620-1.335: lam 0.851 log mu 30.692 B 5.701e+12 delta_dados -0.00 termo_prior 0.03 delta_total 0.03 (~0.2 sigma)
+PRIOR Swift J0243.6+6124  lin  lam~0.620-1.335: lam 0.894 log mu 31.206 B 1.861e+13 delta_dados -0.01 termo_prior 0.00 delta_total -0.00 (~0.0 sigma)
+4U 0115+63          GL79 A baixo-mu d=   0.0 log mu 29.563 [1D68 29.220, 29.709; 1D95 28.902, 29.709] | contínuo-grade -0.00; grosso log mu 29.56, -2lnL -1762.33 | borda True
+4U 0115+63          GL79 A alto-mu  mínimo na borda da grade
+4U 0115+63          lin  A baixo-mu d=   0.0 log mu 30.055 [1D68 29.719, 30.159; 1D95 29.393, 30.159] | contínuo-grade -0.13; grosso log mu 30.06, -2lnL -1761.98 | borda True
+4U 0115+63          lin  A alto-mu  mínimo na borda da grade
+V 0332+53           GL79 A baixo-mu d=   0.0 log mu 26.970 [1D68 26.626, 27.250; 1D95 26.136, 27.502] | contínuo-grade -0.00; grosso log mu 26.97, -2lnL -733.53 | borda False
+V 0332+53           GL79 A alto-mu  d=   6.5 log mu 30.672 [1D68 30.659, 30.683; 1D95 30.649, 30.695] | contínuo-grade -0.27; grosso log mu 30.67, -2lnL -726.98 | borda False
+V 0332+53           lin  A baixo-mu d=   0.0 log mu 27.471 [1D68 27.126, 27.751; 1D95 26.637, 28.003] | contínuo-grade -0.00; grosso log mu 27.47, -2lnL -733.53 | borda False
+V 0332+53           lin  A alto-mu  d=   2.3 log mu 31.204 [1D68 31.194, 31.216; 1D95 31.186, 31.232] | contínuo-grade -0.21; grosso log mu 31.20, -2lnL -731.10 | borda False
+1A 0535+262         GL79 A baixo-mu d=   0.0 log mu 30.330 [1D68 30.299, 30.361; 1D95 30.251, 30.392] | contínuo-grade -0.42; grosso log mu 30.33, -2lnL -979.50 | borda False
+1A 0535+262         GL79 A alto-mu  d=  45.7 log mu 31.852 [1D68 31.836, 31.871; 1D95 31.816, 31.910] | contínuo-grade -0.27; grosso log mu 31.85, -2lnL -933.80 | borda False
+1A 0535+262         GL79 B baixo-mu d=  57.6 log mu 30.760 [1D68 30.735, 30.761; 1D95 30.700, 30.770] [2D68 30.704, 30.760; 2D95 30.700, 30.770] log lam -0.154 [1D68 -0.175, -0.142; 2D95 -0.190, -0.130] | contínuo-grade -0.06; grosso log mu 30.74, -2lnL -7853.97 | borda True | SEM MÍNIMO INTERIOR (encosta no corte entre os ramos)
+1A 0535+262         GL79 B alto-mu  d=   0.0 log mu 31.360 [1D68 31.331, 31.385; 1D95 31.300, 31.406] [2D68 31.316, 31.396; 2D95 31.282, 31.416] log lam -0.232 [1D68 -0.240, -0.226; 2D95 -0.252, -0.216] | contínuo-grade -3.12; grosso log mu 31.35, -2lnL -7911.29 | borda False
+1A 0535+262         lin  A baixo-mu d=   0.0 log mu 30.840 [1D68 30.808, 30.871; 1D95 30.760, 30.903] | contínuo-grade -0.46; grosso log mu 30.84, -2lnL -979.71 | borda False
+1A 0535+262         lin  A alto-mu  d=  39.7 log mu 32.347 [1D68 32.328, 32.376; 1D95 32.306, 32.434] | contínuo-grade -0.06; grosso log mu 32.35, -2lnL -939.98 | borda False
+1A 0535+262         lin  B baixo-mu d=  57.9 log mu 31.220 [1D68 31.198, 31.221; 1D95 31.170, 31.230] [2D68 31.170, 31.230; 2D95 31.170, 31.230] log lam -0.142 [1D68 -0.156, -0.125; 2D95 -0.170, -0.110] | contínuo-grade -0.04; grosso log mu 31.21, -2lnL -7855.54 | borda True | SEM MÍNIMO INTERIOR (encosta no corte entre os ramos)
+1A 0535+262         lin  B alto-mu  d=   0.0 log mu 31.882 [1D68 31.847, 31.914; 1D95 31.810, 31.942] [2D68 31.828, 31.928; 2D95 31.788, 31.956] log lam -0.210 [1D68 -0.217, -0.204; 2D95 -0.228, -0.192] | contínuo-grade -3.58; grosso log mu 31.86, -2lnL -7911.86 | borda False
+Swift J0243.6+6124  GL79 A baixo-mu d=   0.0 log mu 30.159 [1D68 30.142, 30.182; 1D95 30.125, 30.208] | contínuo-grade -0.22; grosso log mu 30.16, -2lnL -860.57 | borda False
+Swift J0243.6+6124  GL79 A alto-mu  d=  59.7 log mu 31.299 [1D68 31.266, 31.351; 1D95 31.231, 31.404] | contínuo-grade -0.01; grosso log mu 31.30, -2lnL -800.86 | borda False
+Swift J0243.6+6124  GL79 B baixo-mu d=  98.8 log mu 30.280 [1D68 30.273, 30.280; 1D95 30.253, 30.281] [2D68 30.264, 30.280; 2D95 30.236, 30.280] log lam -0.026 [1D68 -0.030, -0.022; 2D95 -0.032, -0.014] | contínuo-grade -0.91; grosso log mu 30.27, -2lnL -7808.45 | borda True | SEM MÍNIMO INTERIOR (encosta no corte entre os ramos)
+Swift J0243.6+6124  GL79 B alto-mu  d=   0.0 log mu 30.692 [1D68 30.677, 30.706; 1D95 30.660, 30.719] [2D68 30.670, 30.712; 2D95 30.652, 30.724] log lam -0.070 [1D68 -0.076, -0.064; 2D95 -0.084, -0.054] | contínuo-grade -0.08; grosso log mu 30.70, -2lnL -7906.85 | borda False
+Swift J0243.6+6124  lin  A baixo-mu d=   0.0 log mu 30.677 [1D68 30.659, 30.702; 1D95 30.641, 30.730] | contínuo-grade -0.30; grosso log mu 30.68, -2lnL -859.69 | borda False
+Swift J0243.6+6124  lin  A alto-mu  d=  52.9 log mu 31.774 [1D68 31.733, 31.831; 1D95 31.692, 31.897] | contínuo-grade -0.13; grosso log mu 31.77, -2lnL -806.81 | borda False
+Swift J0243.6+6124  lin  B baixo-mu d=  70.8 log mu 30.740 [1D68 30.732, 30.740; 1D95 30.708, 30.741] [2D68 30.722, 30.740; 2D95 30.690, 30.748] log lam -0.008 [1D68 -0.012, -0.004; 2D95 -0.018, +0.006] | contínuo-grade -0.94; grosso log mu 30.73, -2lnL -7806.57 | borda True | SEM MÍNIMO INTERIOR (encosta no corte entre os ramos)
+Swift J0243.6+6124  lin  B alto-mu  d=   0.0 log mu 31.208 [1D68 31.180, 31.231; 1D95 31.151, 31.253] [2D68 31.166, 31.242; 2D95 31.134, 31.264] log lam -0.048 [1D68 -0.056, -0.040; 2D95 -0.066, -0.024] | contínuo-grade -0.77; grosso log mu 31.22, -2lnL -7879.35 | borda False

@@ -37,10 +37,14 @@ P_SPIN = {"4U 0115+63": 3.614, "V 0332+53": 4.376, "1A 0535+262": 103.3, "Swift 
 # fundamental: faixa das medidas compiladas (dados/literatura/linhas_ciclotronicas.csv)
 E_FAIXA = {"4U 0115+63": (10.1, 12.4), "V 0332+53": (25.9, 30.4), "1A 0535+262": (43.0, 47.7),
            "Swift J0243.6+6124": (120.0, 146.0)}
-# K_bol = F(banda larga) / F_MAXI(2-20) (reversao.py, torque/kbol.csv): faixas adotadas em alta e baixa L
-K_ALTO = {"4U 0115+63": (2.6, 3.0), "V 0332+53": (1.6, 2.0), "1A 0535+262": (2.6, 3.0),
-          "Swift J0243.6+6124": (1.3, 1.6)}
-K_BAIXO = {"1A 0535+262": (2.1, 2.5), "Swift J0243.6+6124": (1.8, 2.6)}
+# K_bol = F(banda larga) / F_MAXI(2-20, convertido pelo Caranguejo): faixas adotadas no pico (L >= 0,3 L_max; T1)
+# e em baixa L (L <= 3 L_eq; T2), pela regra de kbol_auditoria.py (torque/kbol_faixas.json, revisão 1, 10/12/2026:
+# 68% central da mistura das medidas com MAXI a S/N >= 5, cada uma com erro estatístico (+) 12% de calibração
+# cruzada). Versão submetida: K_ALTO 4U 0115 (2.6, 3.0), V 0332 (1.6, 2.0), 1A 0535 (2.6, 3.0), Swift (1.3, 1.6);
+# K_BAIXO 1A 0535 (2.1, 2.5), Swift (1.8, 2.6)
+K_ALTO = {"4U 0115+63": (2.45, 3.12), "V 0332+53": (1.60, 2.25), "1A 0535+262": (2.44, 3.09),
+          "Swift J0243.6+6124": (1.24, 1.58)}
+K_BAIXO = {"1A 0535+262": (1.82, 2.57), "Swift J0243.6+6124": (2.05, 2.67)}
 
 
 def lunif(a, b, n):

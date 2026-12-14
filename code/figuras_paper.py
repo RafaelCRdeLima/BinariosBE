@@ -118,9 +118,9 @@ LINHAS = [("P_Tsygankov2016", "propeller onset"), ("P_Tsygankov2019", "accretion
           ("P_Tsygankov2018", "no propeller (P)"), ("P_Doroshenko2020", "no propeller (P)"),
           ("T2_GL79", "torque reversal, GL79"), ("T2_lin", "torque reversal, linear"),
           ("T1_GL79", "spin-up, GL79"), ("T1_lin", "spin-up, linear")]
-ROT_EST = {"P_Tsygankov2016": "P: onset (T16)", "P_Tsygankov2019": "P: accretes (T19)",
-           "P_Tsygankov2018": "P: no onset (T18)", "P_Doroshenko2020": "P: no onset (D20)",
-           "T2_GL79": "T2: reversal, GL", "T2_lin": "T2: reversal, lin.", "T1_GL79": "T1: spin-up, GL",
+ROT_EST = {"P_Tsygankov2016": "P: onset (Ts16)", "P_Tsygankov2019": "P: accretes (Ts19)",
+           "P_Tsygankov2018": "P: no onset (Ts18)", "P_Doroshenko2020": "P: accretes (Do20)",
+           "T2_GL79": "T2: reversal, GL79", "T2_lin": "T2: reversal, lin.", "T1_GL79": "T1: spin-up, GL79",
            "T1_lin": "T1: spin-up, lin."}
 fig, a = plt.subplots(figsize=(COL, 3.6))
 y, ticks, labs = 0, [], []

@@ -69,19 +69,51 @@ S_GRADE = np.concatenate([[0.0], np.logspace(-3, 0.5, 36)])
 S0_FRAC = np.concatenate([[0.0], np.logspace(-3, 0.3, 14)])
 
 
+# revisão 1 (10/12/2026): em cada mu, (s, s0) passaram a ser minimizados de forma contínua (L-BFGS-B com
+# gradiente analítico, partindo do melhor ponto da grade e com os mesmos limites). Só na grade, o mínimo em
+# (s, s0) ficava até 3,6 acima do contínuo perto do mínimo do ajuste B da 1A 0535+262 (torque_refino.py), o
+# bastante para deslocar intervalos de Delta = 1. CONTINUO = False reproduz a versão submetida.
+CONTINUO = "--grade-s" not in sys.argv
+
+
+def _f_s(x, m2, base, r2):
+    """-2 ln L e gradiente em x = (ln s^2, ln s0^2), para um mu e um lam fixos."""
+    a, b = np.exp(x)
+    v = base + a * m2 + b
+    g = 1 / v - r2 / v ** 2
+    return np.sum(r2 / v + np.log(v)), np.array([a * np.sum(g * m2), b * np.sum(g)])
+
+
 def perfil_mu(d, n, lmus, lam=1.0, **par):
-    """Perfil de -2 ln L em log mu: em cada mu, mínimo numa grade fina de (s, s0)."""
-    s0g = S0_FRAC * np.median(np.abs(d["nd"]))
+    """Perfil de -2 ln L em log mu: em cada mu, mínimo em (s, s0), na grade e depois contínuo (CONTINUO)."""
+    from scipy.optimize import minimize
+    s0ref = np.median(np.abs(d["nd"]))
+    s0g = S0_FRAC * s0ref
     m = modelo(lmus[:, None], d["L"][None, :], d["nu"][None, :], n, lam, **par)
     dm = (modelo(lmus[:, None], d["L"][None, :] * 1.01, d["nu"][None, :], n, lam, **par) - m) / np.log(1.01)
     base = d["sig"] ** 2 + (dm * d["sL"]) ** 2
     r2 = (d["nd"] - m) ** 2
     melhor = np.full(lmus.size, np.inf)
+    arg = np.zeros((lmus.size, 2))
     for s in S_GRADE:
         sm2 = (s * m) ** 2
         for s0 in s0g:
             v = base + sm2 + s0 ** 2
-            melhor = np.minimum(melhor, np.sum(r2 / v + np.log(v), axis=1))
+            val = np.sum(r2 / v + np.log(v), axis=1)
+            novo = val < melhor
+            melhor = np.where(novo, val, melhor)
+            arg[novo] = (s, s0)
+    if not CONTINUO:
+        return melhor
+    lim = [(np.log(1e-8), np.log(S_GRADE.max() ** 2)), (np.log((1e-5 * s0ref) ** 2), np.log((S0_FRAC.max() * s0ref) ** 2))]
+    x0 = np.column_stack([np.log(np.maximum(arg[:, 0], 1e-4) ** 2), np.log(np.maximum(arg[:, 1], 1e-5 * s0ref) ** 2)])
+    m2 = m ** 2
+    for i in range(lmus.size):
+        if not np.isfinite(melhor[i]):
+            continue
+        r = minimize(_f_s, x0[i], args=(m2[i], base[i], r2[i]), jac=True, method="L-BFGS-B", bounds=lim)
+        if r.fun < melhor[i]:
+            melhor[i] = r.fun
     return melhor
 
 

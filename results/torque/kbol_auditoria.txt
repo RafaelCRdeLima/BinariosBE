@@ -1,0 +1,86 @@
+Caranguejo: taxa 2-20 keV mediana 3.493 (16-84%: 3.378-3.616, +-3.4%); F(2-20) = 2.982e-08
+L_max nominal: 4U 0115+63 5.91e+37, V 0332+53 2.13e+38, 1A 0535+262 7.05e+37, Swift J0243.6+6124 1.70e+39
+L_eq nominal: 1A 0535+262 2.31e+36, Swift J0243.6+6124 1.71e+37
+
+fonte       ref               MJD      sub método           S/N    K     erro  | submet ±0.5d ±1d   ±2d   | bandas fconv | L/Lmax L/Leq regime qualidade
+4U 0115+63  Tsygankov+2007     51264.39  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Tsygankov+2007     51272.21  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Tsygankov+2007     53273.80  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54545.38  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54547.36  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54549.74  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54551.19  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54554.31  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54555.92  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54558.78  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54561.57  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54564.18  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54566.43  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54567.57  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54571.05  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54574.20  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Müller+2013        54580.17  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+4U 0115+63  Roy+2024           60043.00  s interpolação       55.8  2.77  0.05 |  2.77  2.77  2.77  2.75 |  2.03  1.37 |  0.98    nan pico          ok
+4U 0115+63  Roy+2024           60060.00  s interpolação       24.9  2.61  0.10 |  2.61  2.61  2.61  2.56 |  2.02  1.29 |  0.24    nan intermediario ok
+V 0332+53   Tsygankov+2006     53376.50  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+V 0332+53   Cusumano+2016      57193.24  N interpolação        7.3  2.85  0.39 |  2.96  2.75  3.00  2.54 |  1.67  1.71 |  0.08    nan intermediario ok
+V 0332+53   Cusumano+2016      57201.62  N interpolação       26.9  2.06  0.08 |  2.04  2.07  2.04  2.07 |  1.18  1.74 |  0.25    nan intermediario ok
+V 0332+53   Cusumano+2016      57208.42  N interpolação        9.7  2.37  0.24 |  2.27  2.39  2.18  2.27 |  1.64  1.44 |  0.33    nan pico          ok
+V 0332+53   Cusumano+2016      57212.82  N interpolação       53.0  1.87  0.04 |  1.84  1.91  1.84  1.93 |  1.16  1.61 |  0.51    nan pico          ok
+V 0332+53   Cusumano+2016      57215.29  N interpolação       52.3  1.73  0.03 |  1.76  1.71  1.76  1.78 |  1.09  1.58 |  0.54    nan pico          ok
+V 0332+53   Cusumano+2016      57217.99  N média +-1 d        26.1  2.53  0.10 |  2.53  2.53  2.53  2.19 |  1.50  1.68 |  0.40    nan pico          ok
+V 0332+53   Doroshenko+2017    57220.00  s média +-1 d        36.3  2.02  0.06 |  2.02  2.02  2.02  1.96 |  1.23  1.64 |  0.64    nan pico          ok
+V 0332+53   Cusumano+2016      57220.41  N média +-1 d        36.3  1.74  0.05 |  1.74  1.74  1.74  1.69 |  1.06  1.64 |  0.64    nan pico          ok
+V 0332+53   Doroshenko+2017    57223.00  s interpolação       74.8  1.64  0.02 |  1.64  1.64  1.64  1.64 |  0.98  1.68 |  0.65    nan pico          ok
+V 0332+53   Cusumano+2016      57223.47  N interpolação       53.5  1.92  0.04 |  1.95  1.92  1.95  1.95 |  1.14  1.69 |  0.66    nan pico          ok
+V 0332+53   Cusumano+2016      57226.92  N interpolação       70.4  1.78  0.03 |  1.79  1.75  1.79  1.79 |  1.08  1.65 |  0.76    nan pico          ok
+V 0332+53   Cusumano+2016      57230.21  N interpolação       79.6  1.63  0.02 |  1.65  1.60  1.66  1.68 |  0.98  1.66 |  0.93    nan pico          ok
+V 0332+53   Doroshenko+2017    57233.00  s interpolação       96.1  1.59  0.02 |  1.59  1.59  1.59  1.58 |  1.04  1.54 |  0.97    nan pico          ok
+V 0332+53   Cusumano+2016      57234.37  N interpolação       82.5  1.65  0.02 |  1.67  1.64  1.67  1.69 |  1.08  1.53 |  1.02    nan pico          ok
+V 0332+53   Cusumano+2016      57238.29  N média +-1 d        15.1  1.93  0.13 |  1.93  1.93  1.93  1.85 |  1.03  1.87 |  0.86    nan pico          ok
+V 0332+53   Cusumano+2016      57240.95  N interpolação       31.4  1.88  0.06 |  1.89  1.85  1.89  1.89 |  1.02  1.84 |  0.87    nan pico          ok
+V 0332+53   Cusumano+2016      57243.78  N interpolação       58.4  1.88  0.03 |  1.89  1.88  1.89  1.90 |  0.94  2.01 |  0.82    nan pico          ok
+V 0332+53   Cusumano+2016      57246.60  N interpolação       61.3  1.98  0.03 |  2.09  1.95  2.13  2.11 |  1.02  1.94 |  0.75    nan pico          ok
+V 0332+53   Cusumano+2016      57249.29  N interpolação       79.8  2.12  0.03 |  2.08  2.14  2.08  2.09 |  1.14  1.86 |  0.65    nan pico          ok
+V 0332+53   Cusumano+2016      57251.93  N interpolação       45.7  2.19  0.05 |  2.19  2.14  2.23  2.24 |  1.09  2.00 |  0.59    nan pico          ok
+V 0332+53   Cusumano+2016      57256.36  N interpolação       20.1  2.13  0.11 |  2.12  2.13  2.12  2.16 |  1.07  1.98 |  0.53    nan pico          ok
+V 0332+53   Cusumano+2016      57262.52  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+V 0332+53   Cusumano+2016      57269.37  N interpolação       51.4  1.76  0.03 |  1.79  1.75  1.79  1.83 |  1.17  1.51 |  0.46    nan pico          ok
+V 0332+53   Doroshenko+2017    57276.00  s interpolação       43.0  1.77  0.04 |  1.77  1.77  1.77  1.84 |  1.00  1.77 |  0.30    nan pico          ok
+V 0332+53   Cusumano+2016      57277.10  N interpolação       40.5  2.25  0.06 |  2.22  2.37  2.24  2.10 |  1.25  1.80 |  0.26    nan intermediario ok
+V 0332+53   Doroshenko+2017    57282.00  s média +-1 d         6.1  3.21  0.53 |  3.21  3.21  3.21  2.25 |  1.74  1.84 |  0.11    nan intermediario ok
+V 0332+53   Cusumano+2016      57293.28  N interpolação       16.7  1.99  0.12 |  2.18  1.86  2.08  2.36 |  1.29  1.54 |  0.10    nan intermediario ok
+V 0332+53   Doroshenko+2017    57296.00  s interpolação       13.7  2.08  0.15 |  2.08  2.09  2.09  1.92 |  1.26  1.64 |  0.06    nan intermediario ok
+V 0332+53   Doroshenko+2017    57300.00  s interpolação        8.2  1.94  0.24 |  1.94  1.94  1.94  1.73 |  1.10  1.77 |  0.03    nan intermediario ok
+V 0332+53   Doroshenko+2017    57302.00  s interpolação        7.9  2.24  0.28 |  2.24  2.26  2.26  2.23 |  1.36  1.64 |  0.03    nan intermediario ok
+V 0332+53   Doroshenko+2017    57599.80  s interpolação        0.8  2.95  3.59 |  1.57 -9.26  2.18  1.26 | -0.63 -4.66 |  0.01    nan intermediario snr_baixo
+V 0332+53   Doroshenko+2017    57600.80  s interpolação        2.6  0.66  0.26 |  0.72  0.58  0.81  0.94 |  0.87  0.76 |  0.05    nan intermediario snr_baixo
+1A 0535+262 Tsygankov+2019     57064.43  s interpolação       15.2  2.18  0.14 |  2.45  2.20  2.49  2.43 |  1.66  1.31 |  0.02   0.62 baixa         ok
+1A 0535+262 Tsygankov+2019     57067.40  s interpolação        5.3  2.14  0.40 |  2.14  2.33  2.22  2.01 |  1.50  1.43 |  0.01   0.19 baixa         ok
+1A 0535+262 Tsygankov+2019     58478.81  N média +-1 d        -0.8 -2.18  2.86 | -2.18   nan -2.18 -56.47 | -1.29  1.69 | -0.00  -0.02               snr_baixo
+1A 0535+262 Kong+2021          59171.00  s interpolação      270.6  2.75  0.01 |  2.75  2.75  2.75  2.82 |  1.76  1.56 |  0.94  28.82 pico          ok
+1A 0535+262 Kong+2021          59190.00  N sem MAXI            nan   nan   nan |   nan   nan   nan   nan |   nan   nan |   nan    nan               sem_maxi
+Swift J0243 Jaisawal+2018      58031.00  s interpolação       17.4  2.34  0.13 |  2.34  2.43  2.43  2.80 |  1.79  1.31 |  0.01   1.41 baixa         ok
+Swift J0243 Kong+2022          58062.50  s média na observa  214.8  1.40  0.01 |  1.41  1.41  1.41  1.43 |  1.28  1.10 |  0.98  97.90 pico          ok
+Swift J0243 Wilson-Hodge+2018  58101.50  s média na observa  194.5  1.32  0.01 |  1.29  1.28  1.28  1.25 |  1.04  1.27 |  0.14  13.77 intermediario ok
+
+Pares no mesmo dia (|dMJD| < 1,5 d), só 'ok':
+  V 0332+53 Doroshenko+2017 57220.00 K=2.02 | Cusumano+2016 57220.41 K=1.74  razão 0.86
+  V 0332+53 Doroshenko+2017 57223.00 K=1.64 | Cusumano+2016 57223.47 K=1.92  razão 1.17
+  V 0332+53 Doroshenko+2017 57233.00 K=1.59 | Cusumano+2016 57234.37 K=1.65  razão 1.03
+  V 0332+53 Doroshenko+2017 57276.00 K=1.77 | Cusumano+2016 57277.10 K=2.25  razão 1.27
+  ln(razão): média +0.070, desvio 0.170 -> por medida 0.120 (adotado SIS_K = 0.12)
+
+Por fonte e regime (só 'ok'): n, mín-máx, mediana; fator de conversão (bandas/única) mín-máx; faixa nova; faixa da versão submetida
+  4U 0115+63          pico          n= 1 K 2.77-2.77 med 2.77 | conv 1.37-1.37 | nova [2.45, 3.12] | submetida (2.6, 3.0)
+  4U 0115+63          intermediario n= 1 K 2.61-2.61 med 2.61 | conv 1.29-1.29 | nova None | submetida None
+  V 0332+53           pico          n=21 K 1.59-2.53 med 1.88 | conv 1.44-2.01 | nova [1.6, 2.25] | submetida (1.6, 2.0)
+  V 0332+53           intermediario n= 8 K 1.94-3.21 med 2.16 | conv 1.54-1.84 | nova None | submetida None
+  1A 0535+262         pico          n= 1 K 2.75-2.75 med 2.75 | conv 1.56-1.56 | nova [2.44, 3.09] | submetida (2.6, 3.0)
+  1A 0535+262         baixa         n= 2 K 2.14-2.18 med 2.16 | conv 1.31-1.43 | nova [1.82, 2.57] | submetida (2.1, 2.5)
+  Swift J0243.6+6124  pico          n= 1 K 1.40-1.40 med 1.40 | conv 1.10-1.10 | nova [1.24, 1.58] | submetida (1.3, 1.6)
+  Swift J0243.6+6124  baixa         n= 1 K 2.34-2.34 med 2.34 | conv 1.31-1.31 | nova [2.05, 2.67] | submetida (1.8, 2.6)
+  Swift J0243.6+6124  intermediario n= 1 K 1.32-1.32 med 1.32 | conv 1.27-1.27 | nova None | submetida None
+
+Fator de conversão F(bandas)/F(única), todas as medidas 'ok': 1.10-2.01 (mediana 1.64). K com conversão por bandas: 0.94-2.03; abaixo de 1: 4
+Fora ('sem_maxi' ou 'snr_baixo'): V 0332+53 Cusumano+2016 57262.52 (sem_maxi, K=nan); V 0332+53 Doroshenko+2017 57599.80 (snr_baixo, K=2.95); V 0332+53 Doroshenko+2017 57600.80 (snr_baixo, K=0.66); 1A 0535+262 Tsygankov+2019 58478.81 (snr_baixo, K=-2.18); 1A 0535+262 Kong+2021 59190.00 (sem_maxi, K=nan)

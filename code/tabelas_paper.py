@@ -1,13 +1,16 @@
 """Tabelas LaTeX do paper. Uso: python tabelas_paper.py <resultados> <saida>
 
-Escreve em <saida>: tab_torque.tex (ajustes de verossimilhança do torque), tab_index.tex (índice D por
-estimador), tab_h1.tex (componentes da variância das transições), tab_xmm.tex (as observações XMM das cinco
-acretoras), tab_orb.tex (efemérides orbitais), tab_leq.tex (robustez da luminosidade de reversão) e
-tab_loso.tex (teste deixando uma fonte de fora). Os números vêm de <resultados>/{torque,sintese,atlas}.
+Escreve em <saida>: tab_index.tex (razão D por diagnóstico; Tabela 8 da revisão 1) e tab_leq.tex (luminosidade de
+torque nulo nas variantes do ajuste; Tabela A1), com as legendas da revisão 1; e, da versão submetida (não usadas
+na revisão 1): tab_torque_submetido.tex (ajustes de torque com a grade antiga; a Tabela 6 da revisão 1 é a
+tab_torque.tex de gera_novos_elementos.py), tab_h1.tex (componentes da variância das transições), tab_xmm.tex (as
+observações XMM das cinco acretoras), tab_orb.tex (efemérides orbitais) e tab_loso.tex (teste deixando uma fonte de
+fora). Os números vêm de <resultados>/{torque,sintese,atlas}.
 """
 import csv
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -106,7 +109,7 @@ for f in ORDEM[:4]:
                 lin += [N, celula(b), celula(h), f"{num(pref['lam']):.2f}", f"{dl:+.1f}"]
         T.append(" & ".join(map(str, lin)) + r" \\")
 T += [r"\hline", r"\end{tabular}", r"\end{table*}"]
-open(os.path.join(OUT, "tab_torque.tex"), "w").write("\n".join(T) + "\n")
+open(os.path.join(OUT, "tab_torque_submetido.tex"), "w").write("\n".join(T) + "\n")
 
 # ---------------- índice D por estimador ----------------
 IND = json.load(open(os.path.join(RES, "sintese", "indice.json")))
@@ -133,20 +136,22 @@ X = [r"\begin{table*}",
      r"\small",
      r"\setlength{\tabcolsep}{3pt}",
      r"\newcommand{\twoline}[2]{\begin{tabular}[t]{@{}c@{}}#1\\\relax#2\end{tabular}}",
-     r"\caption{Field-discrepancy index $\mathcal{D}=\Bcyc/\Bdip$ by estimator: median and 16--84 per cent range "
-     r"of the Monte Carlo over the systematics (Section~\ref{sec:syst}); lower limits are 95 per cent. "
+     r"\caption{Ratio $\mathcal{D}=\Bcyc/\Bdip$ of the CRSF-based field to the dipole field, by diagnostic "
+     r"(Section~\ref{sec:fields}): median and 16--84 per cent range "
+     r"of the Monte Carlo simulation over the systematic uncertainties (Section~\ref{sec:syst}); lower limits are 95 per cent. "
      r"$\Ecyc$: range of the measured fundamental; $\Kbol$: adopted range at high (T1) and low (T2) "
-     r"luminosity, containing the values calibrated against published broad-band fluxes "
-     r"(Section~\ref{sec:kbol}). P: propeller (\citealt{Tsygankov2016} for "
+     r"luminosity (Section~\ref{sec:kbol}). P: propeller (\citealt{Tsygankov2016} for "
      r"4U~0115+63 and V~0332+53; for 1A~0535+262 the pulsating state at $5.5\times10^{34}\,\ergs$ of "
-     r"\citealt{Tsygankov2019}; for \swj{} the absence of a transition, \citealt{Tsygankov2018} and "
-     r"\citealt{Doroshenko2020}). T2: torque reversal at $L_{\rm eq}$ with $\omega_{\rm c}=0.35$ (GL79) or 1 "
-     r"(linear); the $\Leq$ range sampled is the envelope of the robustness variants with $\Delta\geq4$ "
+     r"\citealt{Tsygankov2019}; for \swj{} the lowest luminosity of the monitoring of \citealt{Tsygankov2018}, without a "
+     r"propeller transition, and the pulsating state at $1.8\times10^{34}\,\ergs$ of \citealt{Doroshenko2020}). T2: torque reversal at $L_{\rm eq}$ with $\omega_{\rm c}=0.35$ (GL79) or 1 "
+     r"(linear); the $\Leq$ range sampled is the envelope of the variants with a statistically supported "
+     r"reversal, $\Delta\geq4$ "
      r"(Table~\ref{tab:leq}); 4U~0115+63 shows no reversal. The $\Leq$ column is the fit to all outbursts "
-     r"together; in \swj{} the reversal luminosity varies by a factor of about 3 between outbursts, and the "
+     r"together; in \swj{} the zero-torque luminosity varies by a factor of about 3 between outbursts, and the "
      rf"sampled range, {FX_SWIFT}, includes that variation. "
-     r"T1: high-luminosity spin-up (fit A, slow-rotator branch), refitted in each draw; in brackets, the "
-     r"fraction of draws in which that branch has an interior solution, and $\mathcal{D}$ among those draws.}",
+     r"T1: spin-up amplitude at high luminosity (fit A, low-$\mu$ solution), repeated in each draw; in square "
+     r"brackets, the fraction of draws in which that solution is an interior minimum; $\mathcal{D}$ is "
+     r"computed over those draws.}",
      r"\label{tab:index}",
      r"\begin{tabular}{lcccccccc}",
      r"\hline",
@@ -288,18 +293,19 @@ open(os.path.join(OUT, "tab_xmm.tex"), "w").write("\n".join(T) + "\n")
 
 # ---------------- robustez: L_eq e H1 ----------------
 VAR = list(csv.DictReader(open(os.path.join(RES, "torque", "reversao_variantes.csv"))))
-NOMEV = {"cov": "full covariance (adopted)", "diag": "diagonal covariance", "indep": "independent pairs only",
+NOMEV = {"cov": "full covariance (adopted)", "diag": "diagonal covariance", "indep": "non-overlapping measurements only",
          "cov, L<=0.15Lmax": r"$L\leq0.15L_{\max}$", "cov, L<=0.5Lmax": r"$L\leq0.5L_{\max}$",
          "cov + s e erro de L": r"+ fractional and $L$-error terms", "cov, forma GL79": r"GL79 torque form"}
 V = [r"\begin{table}",
      r"\centering",
      r"\footnotesize",
      r"\setlength{\tabcolsep}{3pt}",
-     r"\caption{Robustness of the torque-reversal luminosity (equation~\ref{eq:rev}, with $A\geq0$). $\Delta$: "
-     r"$-2\ln\mathcal{L}$ of the best torque that does not change sign within the sample ($\Leq\leq L_{\min}$, "
-     r"including $\Leq=0$) minus that of the best fit. Limits: the interval $\Delta(-2\ln\mathcal{L})\leq1$ "
-     r"reaches $L_{\min}$ (upper limits) or the edge of the grid, $3\times10^{39}\,\ergs$ (lower limits); "
-     r"--: no constraint.}",
+     r"\caption{Zero-torque luminosity $\Leq$ from equation~(\ref{eq:rev}), with $A\geq0$, for different "
+     r"variants of the fit (Section~\ref{sec:leq} and Appendix~\ref{app:rob}). $N$: number of spin-up "
+     r"measurements. $\Delta$: $-2\ln\mathcal{L}$ of the best-fitting model whose torque does not change sign "
+     r"within the luminosity range of the data ($\Leq\leq L_{\min}$, including $\Leq=0$) minus that of the "
+     r"best fit; a reversal is statistically supported if $\Delta\geq4$. Upper limits: the interval "
+     r"$\Delta(-2\ln\mathcal{L})\leq1$ reaches $L_{\min}$; --: no constraint.}",
      r"\label{tab:leq}",
      r"\begin{tabular}{lrcr}",
      r"\hline",
@@ -308,7 +314,7 @@ V = [r"\begin{table}",
 anterior = None
 for x in VAR:
     f = x["fonte"]
-    nome = NOMEV.get(x["variante"], x["variante"].replace("outburst MJD", "outburst, MJD").replace("-", "--"))
+    nome = NOMEV.get(x["variante"], re.sub(r"outburst MJD (\S+)", r"MJD \1 only", x["variante"]).replace("-", "--"))
     borda = x["na_borda"] == "True"
     lo_b, hi_b = x["aberto_baixo"] == "True", x["aberto_alto"] == "True"
     if not borda:

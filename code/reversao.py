@@ -330,8 +330,14 @@ def kbol():
         f = x["fonte"]
         if f not in MAXI or not x["L_na_medida_erg_s"].strip():
             continue
-        mm = re.findall(r"MJD\s*~?(\d{5}(?:\.\d+)?)(?:\s*-\s*(\d{5}(?:\.\d+)?))?", x["epoca"])
-        if not mm or "após" in x["epoca"]:
+        # revisão 1 (10/12/2026): a MJD entre parênteses, quando há, é a da observação (Cusumano+2016: "t=5.00 d
+        # após MJD 57188.24 (MJD 57193.24)"); antes, toda época com "após" era descartada e as 22 medidas de
+        # Cusumano+2016 ficavam fora. A calibração usada no paper (estimador, qualidade, regimes e faixas) é a de
+        # kbol_auditoria.py; esta função ficou como o estimador da versão submetida (média simples de +-1 d).
+        par = re.search(r"\(MJD\s*~?(\d{5}(?:\.\d+)?)\)", x["epoca"])
+        mm = [(par.group(1), "")] if par else re.findall(
+            r"MJD\s*~?(\d{5}(?:\.\d+)?)(?:\s*-\s*(\d{5}(?:\.\d+)?))?", x["epoca"])
+        if not mm:
             continue
         a, b = mm[0]
         m0, m1 = float(a), float(b) if b else float(a)
