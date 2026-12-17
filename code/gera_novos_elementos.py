@@ -26,6 +26,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from astropy.time import Time
+from matplotlib.lines import Line2D
+from matplotlib.ticker import (AutoMinorLocator, FixedLocator, LogFormatterSciNotation, MaxNLocator, MultipleLocator,
+                               NullFormatter)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from estilo_mnras import COL, LARG, MNRAS, confere  # noqa: E402
 
 RES, REV = sys.argv[1], sys.argv[2]
 TAB, FIG = os.path.join(REV, "tables"), os.path.join(REV, "figures")
@@ -41,11 +47,7 @@ COR = dict(zip(ORDEM, ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]))
 KPC = 3.0857e21
 R_NS = 1.2e6
 LB = np.log10(2 / R_NS ** 3)   # log B_dip = log mu + LB (R = 12 km)
-COL, LARG = 3.31, 6.85
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Liberation Serif", "DejaVu Serif"],
-                     "mathtext.fontset": "stix", "font.size": 8, "axes.labelsize": 8, "legend.fontsize": 6.5,
-                     "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.spines.top": False,
-                     "axes.spines.right": False, "savefig.bbox": "tight", "pdf.fonttype": 42})
+plt.rcParams.update(MNRAS)
 
 
 def e(x, nd=1):
@@ -234,7 +236,7 @@ $f_{\rm conv}$ & Use \\
 
 def fig_kbol():
     """K_bol contra L/L_max, um painel por fonte: estimador (cheio), conversão por bandas (vazio, cinza),
-    faixas adotadas (sombreado) nos regimes em que são usadas."""
+    faixas adotadas (sombreado) nos regimes em que são usadas. Legendas fora dos painéis, para não cobrir dados."""
     import json
     fx = json.load(open(os.path.join(RES, "torque", "kbol_faixas.json")))["faixas"]
     leq = {x["fonte"]: float(x["L_eq"]) for x in csv.DictReader(open(os.path.join(RES, "torque", "reversao.csv")))
@@ -244,43 +246,45 @@ def fig_kbol():
           "Kong+2022": "^", "Wilson-Hodge+2018": "v", "Jaisawal+2018": "o"}
     nome_ins = {"Roy+2024": "NuSTAR", "Doroshenko+2017": "NuSTAR/INTEGRAL", "Cusumano+2016": "Swift/BAT+XRT",
                 "Tsygankov+2019": "NuSTAR", "Kong+2021": "Insight-HXMT", "Kong+2022": "Insight-HXMT",
-                "Wilson-Hodge+2018": "NuSTAR (scaled)", "Jaisawal+2018": "NuSTAR"}
-    fig, axs = plt.subplots(2, 2, figsize=(LARG, 4.0), sharey=True)
-    for ax, f in zip(axs.flat, ORDEM):
-        lmax = 1.0
+                "Wilson-Hodge+2018": "NuSTAR, scaled", "Jaisawal+2018": "NuSTAR"}
+    fig, axs = plt.subplots(2, 2, figsize=(LARG, 4.9), sharex=True, sharey=True)
+    for k, (ax, f) in enumerate(zip(axs.flat, ORDEM)):
         d = fx.get(f, {})
         if "pico" in d:
             ax.fill_between([0.3, 1.5], *d["pico"]["faixa"], color=COR[f], alpha=0.18, lw=0)
-            ax.text(1.45, d["pico"]["faixa"][1] + 0.05, "peak range", ha="right", va="bottom", fontsize=6)
+            ax.text(1.4, d["pico"]["faixa"][1] + 0.05, "peak range", ha="right", va="bottom")
         if "baixa" in d:
             # L_eq em unidades de L_max: a L_max nominal do kbol_auditado (L_nominal / L_sobre_Lmax)
             x0 = [x for x in kbol_medidas() if x["fonte"] == f][0]
             lm = float(x0["L_nominal"]) / x0["L_sobre_Lmax"]
             hi = 3 * leq[f] / lm
             ax.fill_between([3e-3, hi], *d["baixa"]["faixa"], color=COR[f], alpha=0.18, lw=0)
-            ax.axvline(leq[f] / lm, color="0.4", lw=0.6, ls=":")
-            ax.text(leq[f] / lm * 1.1, 3.25, r"$L_{\rm eq}$", fontsize=6, color="0.3")
-            ax.text(3.3e-3, d["baixa"]["faixa"][1] + 0.05, "low range", fontsize=6)
+            ax.axvline(leq[f] / lm, color="0.3", lw=0.8, ls=":")
+            ax.text(leq[f] / lm * 1.1, 3.55, r"$L_{\rm eq}$", va="center")
+            ax.text(3.3e-3, d["baixa"]["faixa"][1] + 0.05, "low range", va="bottom")
         ax.axhline(1, color="0.6", lw=0.6)
-        vistos = set()
+        h = {}
         for x in [x for x in kb if x["fonte"] == f]:
             r = x["ref"]
-            ax.errorbar(x["L_sobre_Lmax"], x["K"], yerr=x["eK"], fmt=mk[r], ms=4, color=COR[f], mec="white", mew=0.4,
-                        elinewidth=0.6, capsize=0, label=f"{r.replace('+', ' ')} ({nome_ins[r]})" if r not in vistos else None)
-            ax.plot(x["L_sobre_Lmax"], x["K"] / x["fator_conv"], mk[r], ms=3.5, mfc="none", mec="0.45", mew=0.6)
-            vistos.add(r)
+            ax.errorbar(x["L_sobre_Lmax"], x["K"], yerr=x["eK"], fmt=mk[r], ms=4.5, color=COR[f], mec="white", mew=0.4,
+                        elinewidth=0.7, capsize=0)
+            ax.plot(x["L_sobre_Lmax"], x["K"] / x["fator_conv"], mk[r], ms=3.8, mfc="none", mec="0.4", mew=0.7)
+            h[r] = Line2D([], [], ls="none", marker=mk[r], ms=4.5, color=COR[f], mec="white", mew=0.4,
+                          label=f"{r.replace('+', ' et al. ')} ({nome_ins[r]})")
+        h = list(h.values())
+        if k == 0:
+            h.append(Line2D([], [], ls="none", marker="o", ms=3.8, mfc="none", mec="0.4", mew=0.7,
+                            label="sub-band conversion (open symbols, all panels)"))
         ax.set_xscale("log")
         ax.set_xlim(3e-3, 1.5)
-        ax.set_ylim(0.7, 3.6)
-        ax.set_title(TEX[f].replace("~", " ").replace(r"\swj{}", "Swift J0243.6+6124"), fontsize=7.5, loc="left")
-        ax.legend(loc="lower left", frameon=False, fontsize=5.6, handletextpad=0.3)
+        ax.set_ylim(0.7, 3.9)
+        ax.legend(handles=h, title=f"({'abcd'[k]}) {f}", alignment="left", loc="lower left", bbox_to_anchor=(0, 1),
+                  frameon=False, handletextpad=0.3, borderaxespad=0.1, borderpad=0.1, labelspacing=0.25)
     for ax in axs[1]:
         ax.set_xlabel(r"$L/L_{\max}$ (MAXI, nominal scale)")
     for ax in axs[:, 0]:
-        ax.set_ylabel(r"$K_{\rm bol}=F_{\rm bb}/F_{2-20}$")
-    axs[0, 0].plot([], [], "o", mfc="none", mec="0.45", ms=3.5, label="sub-band conversion")
-    axs[0, 0].legend(loc="lower left", frameon=False, fontsize=5.6, handletextpad=0.3)
-    fig.tight_layout(h_pad=0.6, w_pad=0.8)
+        ax.set_ylabel(r"$K_{\rm bol}=F_{\rm bb}/F_{\rm 2–20}$")
+    confere(fig, "fig_kbol")
     fig.savefig(os.path.join(FIG, "fig_kbol.pdf"))
     plt.close(fig)
 
@@ -349,29 +353,43 @@ Source & Indicator & Reference & $L$ ($\ergs$) & Band (keV) & Status \\
 
 
 def fig_coverage(resumo):
-    fig, axs = plt.subplots(4, 1, figsize=(LARG, 6.4))
-    for ax, fonte in zip(axs, ORDEM):
+    para_ano = lambda m: 2000 + (m - 51544.5) / 365.25
+    para_mjd = lambda a: 51544.5 + (a - 2000) * 365.25
+    fig, axs = plt.subplots(4, 1, figsize=(LARG, 5.9), sharex=True)
+    fig.get_layout_engine().set(h_pad=0.02, hspace=0.01)
+    for k, (ax, fonte) in enumerate(zip(axs, ORDEM)):
         mjd, L, nd, det = pontos(fonte)
         Lmax = L[det].max()
         pos, neg = det & (nd >= 0), det & (nd < 0)
-        ax.scatter(mjd[pos], L[pos], s=7, c=COR[fonte], lw=0, label=r"$\dot\nu\geq0$")
-        ax.scatter(mjd[neg], L[neg], s=9, facecolors="none", edgecolors="k", lw=0.6, label=r"$\dot\nu<0$")
-        ax.scatter(mjd[~det], L[~det], s=7, marker="x", c="0.6", lw=0.6, label="MAXI $<3\\sigma$")
-        ax.axhline(0.3 * Lmax, ls=":", c="0.4", lw=0.7)
+        ax.scatter(mjd[pos], L[pos], s=8, c=COR[fonte], lw=0)
+        ax.scatter(mjd[neg], L[neg], s=10, facecolors="none", edgecolors="k", lw=0.6)
+        ax.scatter(mjd[~det], L[~det], s=10, marker="x", c="0.45", lw=0.8)
+        ax.axhline(0.3 * Lmax, ls=":", c="0.3", lw=0.8)
         ax.set_yscale("log")
         ax.set_xlim(54600, 61400)
+        lo, hi = np.log10(L.min()), np.log10(L.max())
+        ax.set_ylim(10 ** (lo - 0.08 * (hi - lo)), 10 ** (hi + 0.28 * (hi - lo)))   # folga em cima para o título
+        if hi - lo < 1:     # menos de uma década: três marcas com rótulo
+            ax.yaxis.set_major_locator(FixedLocator([5e37, 1e38, 2e38]))
+            ax.yaxis.set_major_formatter(LogFormatterSciNotation(labelOnlyBase=False, minor_thresholds=(np.inf, np.inf)))
+            ax.yaxis.set_minor_formatter(NullFormatter())
         ax.set_ylabel(r"$L$ (erg s$^{-1}$)")
-        ngr = resumo[fonte]['ngr']
-        ax.text(0.01, 0.88, f"{fonte}: {resumo[fonte]['det']} measurements, {ngr} episode{'s' if ngr > 1 else ''}",
-                transform=ax.transAxes, fontsize=7)
-        sec = ax.secondary_xaxis("top", functions=(lambda m: 2000 + (m - 51544.5) / 365.25,
-                                                   lambda y: 51544.5 + (y - 2000) * 365.25))
-        sec.tick_params(labelsize=6)
-        if fonte != ORDEM[0]:
-            sec.set_xticklabels([])
-        if fonte == ORDEM[0]:
-            ax.legend(loc="upper center", bbox_to_anchor=(0.62, 1.0), ncol=3, frameon=False)
+        ngr = resumo[fonte]["ngr"]
+        ax.text(0.008, 0.955, f"({'abcd'[k]}) {fonte}: {resumo[fonte]['det']} measurements, {ngr} "
+                f"episode{'s' if ngr > 1 else ''}", transform=ax.transAxes, va="top")
+        ax.tick_params(axis="x", top=False)      # em cima, as marcas são de anos
+        sec = ax.secondary_xaxis("top", functions=(para_ano, para_mjd))
+        sec.set_xticks(range(2010, 2027, 2))
+        sec.tick_params(axis="x", direction="in", labeltop=k == 0)
+        if k == 0:
+            sec.set_xlabel("Year")
     axs[-1].set_xlabel("MJD")
+    h = [Line2D([], [], ls="none", marker="o", ms=3.2, color="0.35", mew=0, label=r"$\dot\nu\geq0$ (colour of the source)"),
+         Line2D([], [], ls="none", marker="o", ms=3.2, mfc="none", mec="k", mew=0.6, label=r"$\dot\nu<0$"),
+         Line2D([], [], ls="none", marker="x", ms=3.2, color="0.45", mew=0.8, label=r"MAXI $<3\sigma$"),
+         Line2D([], [], ls=":", color="0.3", lw=0.8, label=r"$0.3L_{\max}$")]
+    fig.legend(handles=h, loc="outside upper center", ncol=4, frameon=False, handletextpad=0.4)
+    confere(fig, "fig_coverage")
     fig.savefig(os.path.join(FIG, "fig_coverage.pdf"))
     plt.close(fig)
 
@@ -389,11 +407,10 @@ def fig_consistency():
     import json
     kfx = json.load(open(os.path.join(RES, "torque", "kbol_faixas.json")))["faixas"]
     WC_GL = 0.35
-    obs = {"Swift J0243.6+6124": [(1.8e34, "pulsations\n(Do20)", "o", (-4, 5)),
-                                  (3.5e35, "no transition\n(Ts18)", ">", (4, 5))],
-           "1A 0535+262": [(5.5e34, "pulsations\n(Ts19)", "o", (4, 5))]}
-    fig, axs = plt.subplots(2, 1, figsize=(COL, 3.0), sharex=True)
-    for ax, fonte in zip(axs, ["Swift J0243.6+6124", "1A 0535+262"]):
+    obs = {"Swift J0243.6+6124": [(1.8e34, "pulsations\n(Do20)", "o"), (3.5e35, "no transition\n(Ts18)", ">")],
+           "1A 0535+262": [(5.5e34, "pulsations\n(Ts19)", "o")]}
+    fig, axs = plt.subplots(2, 1, figsize=(COL, 3.5), sharex=True)
+    for k, (ax, fonte) in enumerate(zip(axs, ["Swift J0243.6+6124", "1A 0535+262"])):
         lo, hi = envoltoria(fonte)
         k0, k1 = kfx[fonte]["baixa"]["faixa"]
         lo, hi = lo * k0 / 2, hi * k1 / 2
@@ -403,19 +420,20 @@ def fig_consistency():
         ax.plot([lo, hi], [y["eq"]] * 2, c="k", lw=4, solid_capstyle="butt")
         ax.plot([lo * WC_GL ** (7 / 3), hi * WC_GL ** (7 / 3)], [y["gl"]] * 2, c=COR[fonte], lw=4, solid_capstyle="butt")
         ax.plot([lo, hi], [y["lin"]] * 2, c=COR[fonte], lw=4, alpha=0.5, solid_capstyle="butt")
-        for L, lab, m, off in obs[fonte]:
-            ax.plot(L, y["obs"], marker=m, c="k", ms=4, ls="none", mfc="w" if m == ">" else "k")
-            ax.annotate(lab, (L, y["obs"]), xytext=off, textcoords="offset points", fontsize=5.5,
-                        ha="right" if off[0] < 0 else "left", va="bottom")
+        for L, lab, m in obs[fonte]:
+            ax.plot(L, y["obs"], marker=m, c="k", ms=4.5, ls="none", mfc="w" if m == ">" else "k")
+            ax.annotate(lab, (L, y["obs"]), xytext=(5, 0), textcoords="offset points", ha="left", va="center",
+                        linespacing=1.1)
         ax.set_yticks([3, 2, 1, 0])
-        ax.set_yticklabels([r"$L_{\rm eq}$ (observed)", r"$L_{\rm lim}$, GL79", r"$L_{\rm lim}$, linear",
-                            "accreting"], fontsize=6.5)
+        ax.set_yticklabels([r"$L_{\rm eq}$ (observed)", r"$L_{\rm lim}$, GL79", r"$L_{\rm lim}$, linear", "accreting"])
+        ax.tick_params(axis="y", length=0)
         ax.set_xscale("log")
-        ax.set_ylim(-0.6, 3.6)
-        ax.set_title(fonte, fontsize=7, loc="left")
-        ax.axvspan(1e33, max(L for L, _, m, _o in obs[fonte] if m == "o"), color="0.9", zorder=0)
+        ax.set_ylim(-0.75, 3.6)
+        ax.set_title(f"({'ab'[k]}) {fonte}", loc="left")
+        ax.axvspan(1e33, max(L for L, _, m in obs[fonte] if m == "o"), color="0.9", zorder=0)
     axs[-1].set_xlim(5e33, 6e37)
-    axs[-1].set_xlabel(r"luminosity (erg s$^{-1}$)")
+    axs[-1].set_xlabel(r"Luminosity (erg s$^{-1}$)")
+    confere(fig, "fig_consistency")
     fig.savefig(os.path.join(FIG, "fig_consistency.pdf"))
     plt.close(fig)
 
@@ -430,7 +448,7 @@ def fig_contours():
     de mu baixo; faixa cinza: a janela da linha de cima."""
     ref = {(x["fonte"], x["torque"], x["ajuste"], x["ramo"]): x
            for x in csv.DictReader(open(os.path.join(RES, "torque", "refino", "refino.csv")))}
-    fig, axs = plt.subplots(2, 4, figsize=(LARG, 3.5), gridspec_kw={"height_ratios": [1.15, 1]})
+    fig, axs = plt.subplots(2, 4, figsize=(LARG, 4.1), gridspec_kw={"height_ratios": [1.1, 1]})
     k = 0
     for fonte in ["1A 0535+262", "Swift J0243.6+6124"]:
         for n, rot in (("GL79", "GL79"), ("lin", "linear")):
@@ -440,7 +458,7 @@ def fig_contours():
             B = z["lmu"] + LB
             ax.contourf(B, z["llam"], c, levels=[0, 2.30], colors=[COR[fonte]], alpha=0.85)
             ax.contourf(B, z["llam"], c, levels=[2.30, 6.18], colors=[COR[fonte]], alpha=0.35)
-            ax.contour(B, z["llam"], c, levels=[2.30, 6.18], colors="k", linewidths=0.4)
+            ax.contour(B, z["llam"], c, levels=[2.30, 6.18], colors="k", linewidths=0.5)
             r = ref[(fonte, n, "B", "alto-mu")]
             b0, l0 = float(r["log_mu"]) + LB, float(r["log_lam"])
             ax.errorbar(b0, l0, xerr=[[b0 - float(r["mu_1d68_lo"]) - LB], [float(r["mu_1d68_hi"]) + LB - b0]],
@@ -450,10 +468,15 @@ def fig_contours():
             x0, x1 = B[ii.min()] - 0.02, B[ii.max()] + 0.02
             ax.set_xlim(x0, x1)
             y0, y1 = z["llam"][jj.min()] - 0.004, z["llam"][jj.max()] + 0.004
-            ax.set_ylim(y0, y1 + 0.30 * (y1 - y0))
-            ax.text(0.04, 0.96, f"{fonte.split()[0]} {fonte.split()[1]}, {rot}", transform=ax.transAxes,
-                    fontsize=6, va="top")
-            ax.set_xlabel(r"$\log B_{\rm dip}$ (G)", fontsize=7)
+            ax.set_ylim(y0, y1)
+            ax.set_title(f"({'abcd'[k]}) {fonte}\n{rot} torque")
+            ax.xaxis.set_major_locator(MaxNLocator(3, steps=[1, 5, 10]))
+            ax.yaxis.set_major_locator(MaxNLocator(6, steps=[1, 2, 5, 10]))
+            ax.xaxis.set_minor_locator(AutoMinorLocator(5))
+            bx.xaxis.set_major_locator(MultipleLocator(1))
+            bx.yaxis.set_major_locator(MultipleLocator(20))
+            ax.set_xlabel(r"$\log B_{\rm dip}$ (G)")
+            bx.text(0.04, 0.05, f"({'efgh'[k]})", transform=bx.transAxes)
             # perfis 1D na faixa toda (grade grossa)
             a = np.load(os.path.join(RES, "torque", f"perfil_A_{CHAVE[fonte]}_{n}.npz"))
             b = np.load(os.path.join(RES, "torque", f"perfil_B_{CHAVE[fonte]}_{n}.npz"))
@@ -468,20 +491,17 @@ def fig_contours():
             bx.axvspan(x0, x1, color="0.85", lw=0, zorder=0)
             bx.set_xlim(11.0, 14.6)
             bx.set_ylim(-3, 100)
-            bx.set_xlabel(r"$\log B_{\rm dip}$ (G)", fontsize=7)
-            for e_ in (ax, bx):
-                e_.tick_params(labelsize=6)
+            bx.set_xlabel(r"$\log B_{\rm dip}$ (G)")
             if k == 0:
-                ax.set_ylabel(r"$\log\lambda$", fontsize=7)
-                bx.set_ylabel(r"$\Delta(-2\ln\mathcal{L})$", fontsize=7)
+                ax.set_ylabel(r"$\log\lambda$")
+                bx.set_ylabel(r"$\Delta(-2\ln\mathcal{L})$")
             k += 1
-    fig.tight_layout(h_pad=0.6, w_pad=0.4, rect=(0, 0.035, 1, 1))
-    from matplotlib.lines import Line2D
-    h = [Line2D([], [], color="0.45", lw=1.4), Line2D([], [], color="0.25", lw=1.0, ls=(0, (4, 2)))]
-    l_ = ["fit B (all points, $\\lambda$ free; colour of the source)", "fit A ($L\\geq0.3L_{\\max}$, $\\lambda=1$)"]
-    h.append(Line2D([], [], color="0.4", lw=0.6, ls=":"))
-    l_.append("boundary between the two solutions of fit B")
-    fig.legend(h, l_, loc="lower center", ncol=3, fontsize=6, frameon=False, handlelength=2.6)
+    h = [Line2D([], [], color="0.45", lw=1.4, label=r"fit B (all data, $\lambda$ free; colour of the source)"),
+         Line2D([], [], color="0.25", lw=1.0, ls=(0, (4, 2)), label=r"fit A ($L\geq0.3L_{\max}$, $\lambda=1$)"),
+         Line2D([], [], color="0.4", lw=0.8, ls=":", label="boundary between the solutions of fit B")]
+    fig.legend(handles=h, loc="outside lower center", ncol=3, frameon=False, handlelength=2.2, columnspacing=1.2,
+               handletextpad=0.5)
+    confere(fig, "fig_contours")
     fig.savefig(os.path.join(FIG, "fig_contours.pdf"))
     plt.close(fig)
 

@@ -18,6 +18,7 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from torque import GBM, XI, G, R, M as M_NS, n_gl, nudot_modelo  # noqa: E402
+from estilo_mnras import COL as COL_P, LARG as LARG_P, MNRAS, confere  # noqa: E402
 
 RES, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -75,8 +76,10 @@ aj = list(csv.DictReader(open(os.path.join(RES, "torque", "ajuste_global.csv")))
 rev = {x["fonte"]: x for x in csv.DictReader(open(os.path.join(RES, "torque", "reversao.csv")))}
 IND = json.load(open(os.path.join(RES, "sintese", "indice.json")))
 fs = ORDEM[:4]
-fig, ax = plt.subplots(1, len(fs), figsize=(LARG, 2.0))
-for a, f in zip(ax, fs):
+_rc = plt.rcParams.copy()
+plt.rcParams.update(MNRAS)     # fig_torque e fig_D, as deste arquivo que estão no paper
+fig, ax = plt.subplots(1, len(fs), figsize=(LARG_P, 2.6))
+for k, (a, f) in enumerate(zip(ax, fs)):
     d = dados(f, num(par[f]["d_kpc"]), 0.0, 3.0)
     L, nd = d["L"], d["nd"]
     alto = L >= 0.3 * L.max()
@@ -97,9 +100,13 @@ for a, f in zip(ax, fs):
     a.axhline(0, color="0.6", lw=0.5)
     a.set_xscale("log")
     a.set_yscale("symlog", linthresh=1e-12, linscale=0.6)
-    a.set_title(CURTO[f], fontsize=7.5)
+    a.set_title(f"({'abcd'[k]}) {CURTO[f]}")
     a.set_xlabel("$L$ (erg s$^{-1}$)")
-    a.set_ylim(-1e-11, nd.max() * 3)
+    a.set_ylim(-1.6e-11, nd.max() * 3)
+    if L.max() / L.min() < 10:     # menos de uma década: marcas com rótulo em 5 e 10
+        a.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([5e37, 1e38]))
+        a.xaxis.set_major_formatter(matplotlib.ticker.LogFormatterSciNotation(labelOnlyBase=False,
+                                                                              minor_thresholds=(np.inf, np.inf)))
     a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 ax[0].set_ylabel("$\\dot\\nu$ (Hz s$^{-1}$)")
 ax[0].plot([], [], color="0.15", ls="-", lw=0.9, label="fit A ($L\\geq0.3L_{\\max}$, $K_{\\rm bol}=2$)")
@@ -107,9 +114,9 @@ ax[0].plot([], [], color="0.15", ls="--", lw=0.9, label="fit B (all, $\\lambda$ 
 ax[0].fill_between([], [], color="0.75", label="$L_{\\rm eq}$ (torque reversal)")
 ax[0].plot([], [], marker="o", color="0.4", ls="none", ms=3, label="$L\\geq0.3L_{\\max}$")
 ax[0].plot([], [], marker="o", mfc="none", mec="0.4", ls="none", ms=3, label="$L<0.3L_{\\max}$")
-fig.legend(*ax[0].get_legend_handles_labels(), loc="upper center", ncol=5, frameon=False, fontsize=6,
-           bbox_to_anchor=(0.5, 1.07))
-fig.tight_layout(w_pad=0.5)
+fig.legend(*ax[0].get_legend_handles_labels(), loc="outside upper center", ncol=5, frameon=False, columnspacing=1.4,
+           handletextpad=0.5, handlelength=1.8)
+confere(fig, "fig_torque")
 fig.savefig(os.path.join(OUT, "fig_torque.pdf"))
 plt.close(fig)
 
@@ -120,14 +127,17 @@ LINHAS = [("P_Tsygankov2016", "propeller onset"), ("P_Tsygankov2019", "accretion
           ("T1_GL79", "spin-up, GL79"), ("T1_lin", "spin-up, linear")]
 ROT_EST = {"P_Tsygankov2016": "P: onset (Ts16)", "P_Tsygankov2019": "P: accretes (Ts19)",
            "P_Tsygankov2018": "P: no onset (Ts18)", "P_Doroshenko2020": "P: accretes (Do20)",
-           "T2_GL79": "T2: reversal, GL79", "T2_lin": "T2: reversal, lin.", "T1_GL79": "T1: spin-up, GL79",
-           "T1_lin": "T1: spin-up, lin."}
-fig, a = plt.subplots(figsize=(COL, 3.6))
-y, ticks, labs = 0, [], []
+           "T2_GL79": "T2: reversal, GL79", "T2_lin": "T2: reversal, linear", "T1_GL79": "T1: spin-up, GL79",
+           "T1_lin": "T1: spin-up, linear"}
+fig, a = plt.subplots(figsize=(COL_P, 3.9))
+y, ticks, labs, nomes = 0, [], [], []
 for f in ORDEM[:4]:
     o = IND["fontes"][f]
     ks = [k for k, _ in LINHAS if k in o]
-    a.text(0.022, y + 0.75, CURTO[f], ha="left", va="center", fontsize=6.5, color=COR[f], fontweight="bold")
+    nomes.append(len(ticks))      # o nome da fonte vai na coluna dos rótulos, fora do painel
+    ticks.append(y)
+    labs.append(CURTO[f])
+    y -= 1
     for k in ks:
         v = o[k]["D"]
         lim = o[k].get("limite", False)
@@ -144,18 +154,21 @@ for f in ORDEM[:4]:
         labs.append(ROT_EST[k] + (" (marg.)" if o[k].get("marginal") else "")
                     + (f" ({100 * o[k]['frac_interior']:.0f}%)" if "frac_interior" in o[k] else ""))
         y -= 1
-    y -= 1.2
+    y -= 0.4
 a.axvline(1, color="0.5", lw=0.7, ls="--")
 a.set_xscale("log")
 a.set_xlim(0.02, 200)
 a.set_yticks(ticks)
-a.set_yticklabels(labs, fontsize=5.8)
+a.set_yticklabels(labs)
+for i in nomes:
+    a.get_yticklabels()[i].set_fontweight("bold")
+a.set_ylim(y + 0.6, 0.8)
 a.tick_params(axis="y", length=0)
 a.set_xlabel("$\\mathcal{D} = B_{\\rm cyc}/B_{\\rm dip}$")
-a.spines["left"].set_visible(False)
-fig.tight_layout()
+confere(fig, "fig_D")
 fig.savefig(os.path.join(OUT, "fig_D.pdf"))
 plt.close(fig)
+plt.rcParams.update(_rc)
 
 # ---------------- 3. ell das transições ----------------
 M_ADOT = {"4U 0115+63": IND["fontes"]["4U 0115+63"]["P_Tsygankov2016"]["D"]["med"],
